@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsurePro | Premium Flexible Protection</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            // Dark Theme colors
+                            dark: '#0B0F19',       
+                            darker: '#060911',     
+                            cardDark: 'rgba(20, 27, 45, 0.75)',
+                            borderDark: 'rgba(255, 255, 255, 0.06)',
+                            
+                            // Sophisticated Light Theme colors
+                            light: '#F8FAFC',
+                            lighter: '#FFFFFF',
+                            cardLight: 'rgba(241, 245, 249, 0.95)',
+                            borderLight: 'rgba(15, 23, 42, 0.08)',
+
+                            // Universal Accents with added premium colors
+                            primary: '#6366F1',    // Indigo
+                            accent: '#0D9488',     // Teal
+                            gold: '#D97706',       // Amber-gold
+                            coral: '#F43F5E',      // Coral pink for stickers
+                            violet: '#8B5CF6',     // Violet details
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 8s ease-in-out infinite',
+                        'float-delayed': 'float 8s ease-in-out infinite 4s',
+                        'marquee': 'marquee 30s linear infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(1.5deg)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        .light ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #060911;
+        }
+        .light ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0D9488;
+        }
+        
+        /* Premium Soft Glassmorphism styles */
+        .glass-panel {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: all 0.3s ease;
+        }
+        .light .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 22, 38, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Custom styling for sleek select inputs */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+    </style>
+</head>
+<body class="bg-brand-light dark:bg-brand-dark text-slate-800 dark:text-slate-200 antialiased overflow-x-hidden transition-colors duration-500">
+
+    <nav class="fixed top-0 left-0 w-full z-50 glass-panel border-b transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary via-brand-violet to-brand-accent flex items-center justify-center shadow-lg group-hover:rotate-6 transition-all duration-300">
+                        <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Insure<span class="text-brand-accent group-hover:text-brand-primary transition-colors duration-300">Pro</span>
+                    </span>
+                    <span class="hidden sm:inline-block px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-brand-accent/10 dark:bg-brand-accent/20 text-brand-accent rounded-full border border-brand-accent/20 dark:border-brand-accent/30 animate-pulse" data-i18n="hero_sticker">
+                        No Boring Forms ⚡
+                    </span>
+                </div>
+
+                <!-- Desktop Nav Items -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#hero" class="relative group py-2 text-xs font-semibold tracking-wider uppercase text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white transition-all duration-300" data-i18n="nav_home">Home</a>
+                    <a href="#insurance-types" class="relative group py-2 text-xs font-semibold tracking-wider uppercase text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white transition-all duration-300" data-i18n="nav_covers">Covers</a>
+                    <a href="#estimator" class="relative group py-2 text-xs font-semibold tracking-wider uppercase text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white transition-all duration-300" data-i18n="nav_instaquote">InstaQuote</a>
+                    <a href="#features" class="relative group py-2 text-xs font-semibold tracking-wider uppercase text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white transition-all duration-300" data-i18n="nav_features">Features</a>
+                    <a href="#contact" class="relative group py-2 text-xs font-semibold tracking-wider uppercase text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white transition-all duration-300" data-i18n="nav_hubs">Hubs</a>
+                </div>
+
+                <!-- Action Hub, Language Switcher, Theme Switcher -->
+                <div class="hidden md:flex items-center gap-3">
+                    <!-- Theme Toggle Button -->
+                    <button onclick="toggleTheme()" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-brand-borderDark flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-150 dark:hover:bg-slate-900 transition-all shadow-sm" title="Toggle Light/Dark Theme">
+                        <i id="theme-btn-icon" class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <!-- Premium Language Dropdown Selection -->
+                    <div class="relative">
+                        <select onchange="changeLanguage(this.value)" id="lang-selector" class="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-brand-borderDark hover:border-slate-400 dark:hover:border-slate-500 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer transition-all pr-8">
+                            <option value="en">🌐 English</option>
+                            <option value="hi">🌐 हिन्दी</option>
+                            <option value="gu">🌐 ગુજરાતી</option>
+                        </select>
+                    </div>
+
+                    <button onclick="openChat()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-brand-borderDark hover:border-brand-accent hover:bg-slate-50 dark:hover:bg-slate-900 text-xs font-semibold tracking-wider uppercase text-slate-700 dark:text-slate-300 transition-all duration-300 flex items-center gap-2 group">
+                        <span class="w-2 h-2 bg-brand-accent rounded-full animate-pulse"></span>
+                        <span data-i18n="nav_assistant">Ask AI Assistant</span>
+                    </button>
+                    
+                    <a href="#estimator" class="px-4 py-2.5 bg-gradient-to-r from-brand-accent to-brand-primary text-white font-bold text-xs rounded-xl tracking-wider uppercase transition-all duration-300 hover:opacity-90 shadow-md transform hover:-translate-y-0.5" data-i18n="nav_cta">
+                        Get Covered
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center gap-2">
+                    <!-- Light/Dark toggle on Mobile -->
+                    <button onclick="toggleTheme()" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-brand-borderDark flex items-center justify-center text-slate-600 dark:text-slate-300">
+                        <i id="theme-btn-icon-mobile" class="fa-solid fa-moon text-xs"></i>
+                    </button>
+
+                    <!-- Mobile Language Select -->
+                    <select onchange="changeLanguage(this.value)" id="lang-selector-mobile" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-brand-borderDark rounded-xl px-2 py-1.5 text-xs text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer pr-6">
+                        <option value="en">EN</option>
+                        <option value="hi">हिन्दी</option>
+                        <option value="gu">ગુજ</option>
+                    </select>
+
+                    <button id="mobile-menu-btn" class="text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white p-2 rounded-lg focus:outline-none">
+                        <i class="fa-solid fa-bars-staggered text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer (Smooth Toggle) -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t px-4 pt-4 pb-6 space-y-3">
+            <a href="#hero" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-i18n="nav_home">Home</a>
+            <a href="#insurance-types" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-i18n="nav_covers">Covers</a>
+            <a href="#estimator" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-i18n="nav_instaquote">InstaQuote</a>
+            <a href="#features" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-i18n="nav_features">Features</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-i18n="nav_hubs">Hubs</a>
+            <div class="pt-4 flex flex-col gap-3">
+                <button onclick="openChat(); closeMobileMenu();" class="w-full text-center px-4 py-2.5 rounded-xl border text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300" data-i18n="nav_assistant">
+                    Ask AI Assistant
+                </button>
+                <a href="#estimator" onclick="closeMobileMenu()" class="w-full text-center px-4 py-2.5 bg-gradient-to-r from-brand-accent to-brand-primary text-white font-bold rounded-xl text-xs uppercase tracking-wider" data-i18n="nav_cta">
+                    Get Covered
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-gradient-to-b from-slate-50 via-slate-100/60 to-slate-200/40 dark:from-brand-dark dark:via-brand-darker/90 dark:to-brand-darker">
+        <!-- Background Sophisticated Gradient Orbs -->
+        <div class="absolute top-1/4 left-1/12 w-80 h-80 rounded-full bg-brand-primary opacity-5 dark:opacity-10 filter blur-[100px] animate-float"></div>
+        <div class="absolute bottom-1/4 right-1/12 w-80 h-80 rounded-full bg-brand-accent opacity-5 dark:opacity-10 filter blur-[100px] animate-float-delayed"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Text Content -->
+            <div class="lg:col-span-7 flex flex-col space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 self-center lg:self-start px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-brand-borderDark text-xs text-slate-600 dark:text-slate-400 shadow-sm">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-accent"></span>
+                    </span>
+                    <span data-i18n="hero_badge">Zero Hassle • Pure Protection 🛡️</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+                    <span data-i18n="hero_title_1">Modern insurance</span> <br>
+                    <span class="bg-gradient-to-r from-brand-accent via-brand-violet to-brand-primary bg-clip-text text-transparent" data-i18n="hero_title_gradient">
+                        built for you.
+                    </span>
+                </h1>
+
+                <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed" data-i18n="hero_desc">
+                    Simple protection. Pure peace of mind. Tailored setups shielding your laptop, workspace, clean travel, wellness, and pets. Honest coverage that speaks your language.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start pt-4">
+                    <a href="#estimator" class="w-full sm:w-auto text-center px-8 py-4 bg-gradient-to-r from-brand-accent to-brand-primary text-white font-bold rounded-xl shadow-md hover:opacity-90 transition-all duration-300" data-i18n="hero_cta_build">
+                        Build Your Cover ✨
+                    </a>
+                    <a href="#insurance-types" class="w-full sm:w-auto text-center px-8 py-4 bg-white dark:bg-slate-900/95 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-brand-borderDark rounded-xl font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all duration-300 shadow-sm" data-i18n="hero_cta_explore">
+                        Explore Covers
+                    </a>
+                </div>
+
+                <!-- Trust Metrics -->
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-200 dark:border-brand-borderDark max-w-md mx-auto lg:mx-0">
+                    <div>
+                        <div class="text-2xl font-bold text-slate-900 dark:text-white">2 Min</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="metric_claims">Claims Handled ⏳</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-slate-900 dark:text-white">100%</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="metric_digital">Digital Platform 📱</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-slate-900 dark:text-white">4.9★</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="metric_rating">Happy Customers ⭐</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center relative">
+                <!-- Floating Sticker 1: Carbon Negative -->
+                <div class="absolute -top-4 -left-4 animate-float bg-teal-50 dark:bg-slate-900 border border-brand-accent/30 rounded-2xl p-3 shadow-lg flex items-center gap-2 z-20">
+                    <div class="w-6 h-6 rounded-lg bg-brand-accent/20 flex items-center justify-center text-brand-accent text-xs">🌱</div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">Carbon Neg.</span>
+                </div>
+
+                <!-- Floating Sticker 2: Gen Z Trust -->
+                <div class="absolute -bottom-4 -right-2 animate-float-delayed bg-indigo-50 dark:bg-slate-900 border border-brand-primary/30 rounded-2xl p-3 shadow-lg flex items-center gap-2 z-20">
+                    <div class="w-6 h-6 rounded-lg bg-brand-primary/20 flex items-center justify-center text-brand-primary text-xs">🚀</div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">No Cap Policy</span>
+                </div>
+
+                <div class="relative w-full max-w-[380px] h-[440px] glass-panel rounded-3xl p-6 flex flex-col justify-between overflow-hidden group hover:border-brand-primary/50 transition-all duration-500 shadow-2xl">
+                    <div class="absolute inset-0 bg-[radial-gradient(#6366F1_1px,transparent_1px)] [background-size:20px_20px] opacity-[0.04] dark:opacity-[0.08]"></div>
+                    
+                    <div class="absolute top-4 right-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold py-1 px-3 rounded-full uppercase tracking-wider border border-slate-200 dark:border-slate-700">
+                        Active Protection Active 🛡️
+                    </div>
+
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase">INSUREPRO ACCOUNT</span>
+                            <i class="fa-solid fa-circle text-xs text-emerald-500 animate-pulse"></i>
+                        </div>
+
+                        <!-- Card Balance Visualizer -->
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-950/80 border border-slate-100 dark:border-brand-borderDark shadow-sm mb-6">
+                            <p class="text-[9px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1" data-i18n="metric_savings_label">Estimated Total Savings</p>
+                            <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+                                $234.50 <span class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-900/40">+12% Off</span>
+                            </h3>
+                            <div class="w-full bg-slate-100 dark:bg-slate-900 h-1.5 rounded-full mt-4 overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-accent to-brand-primary h-full w-[80%] rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <!-- Active Mini Metrics -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200/50 dark:border-brand-borderDark/30">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-brand-primary border border-indigo-100 dark:border-indigo-900/30">
+                                        <i class="fa-solid fa-laptop text-sm"></i>
+                                    </div>
+                                    <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">MacBook Pro M3</span>
+                                </div>
+                                <span class="text-[9px] px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-full font-bold border border-emerald-200 dark:border-emerald-900/30" data-i18n="tag_active">Active</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200/50 dark:border-brand-borderDark/30">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center text-brand-accent border border-teal-100 dark:border-teal-900/30">
+                                        <i class="fa-solid fa-paw text-sm"></i>
+                                    </div>
+                                    <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Furry Pet Shield</span>
+                                </div>
+                                <span class="text-[9px] px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-full font-bold border border-emerald-200 dark:border-emerald-900/30" data-i18n="tag_active">Active</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom interactive button -->
+                    <div class="relative z-10 pt-4 border-t border-slate-200 dark:border-brand-borderDark/60">
+                        <button onclick="simulateQuickClaim()" class="w-full py-2.5 bg-slate-150 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-850 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-brand-borderDark rounded-xl text-xs font-semibold tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bolt text-brand-accent"></i> <span data-i18n="hero_btn_claim">Simulate Payout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="w-full bg-slate-100 dark:bg-slate-950 py-3 overflow-hidden whitespace-nowrap border-y border-slate-200 dark:border-brand-borderDark">
+        <div class="inline-block animate-marquee text-slate-500 dark:text-slate-400 font-medium text-xs tracking-widest uppercase">
+            🛡️ INSUREPRO PLATINUM • 💎 FULL TRANSPARENCY • 🌿 ZERO DEDUCTIBLE OPTIONS AVAILABLE • 🐾 PET CLAIMS RESOLVED INSTANTLY • 💼 CREATOR GIG INDEMNITY • 🛡️ INSUREPRO PLATINUM • 💎 FULL TRANSPARENCY • 🌿 ZERO DEDUCTIBLE OPTIONS AVAILABLE • 🐾 PET CLAIMS RESOLVED INSTANTLY • 💼 CREATOR GIG INDEMNITY
+        </div>
+    </div>
+
+    <section id="insurance-types" class="py-24 relative bg-slate-50/50 dark:bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="px-3 py-1 rounded-full bg-brand-accent/10 text-brand-accent text-xs font-extrabold uppercase tracking-widest" data-i18n="covers_badge">
+                    Our Protection Portfolio
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-4 text-slate-900 dark:text-white leading-tight" data-i18n="covers_title">
+                    Transparent Coverages <br>Created For Real Life
+                </h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-4 text-sm sm:text-base" data-i18n="covers_desc">
+                    Skip the archaic terminology and long phone queues. We protect what you actually use with simple, customized plans.
+                </p>
+            </div>
+
+            <!-- Responsive Grid for 6 Insurance Types -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cover 1: Gadget -->
+                <div class="group relative rounded-2xl p-6 glass-panel hover:border-brand-accent shadow-md hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900/40 flex items-center justify-center text-brand-primary text-xl shadow-inner">
+                                <i class="fa-solid fa-laptop"></i>
+                            </div>
+                            <span class="px-2 py-0.5 text-[9px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-brand-borderDark">
+                                BESTSELLER
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2" data-i18n="cover1_title">Gadget & Setup Shield</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed mb-4" data-i18n="cover1_desc">
+                            Protection for your iPhone, high-end PC setup, cameras, and gear against drops, accidental liquid spills, screen smashes, and theft.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-brand-borderDark flex items-center justify-between">
+                        <div>
+                            <span class="text-[9px] text-slate-400 uppercase tracking-widest block" data-i18n="card_from">Starts From</span>
+                            <span class="text-lg font-bold text-slate-900 dark:text-white">$4.99<span class="text-xs text-slate-500 dark:text-slate-400 font-normal">/mo</span></span>
+                        </div>
+                        <a href="#estimator" onclick="selectType('gadget')" class="px-3.5 py-1.5 bg-slate-100 dark:bg-slate-900 hover:bg-brand-accent hover:text-white dark:hover:bg-brand-accent text-slate-700 dark:text-slate-300 font-bold text-[10px] rounded-lg uppercase tracking-wider transition-all duration-300" data-i18n="card_btn">
+                            Get Quote
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cover 2: Creator -->
+                <div class="group relative rounded-2xl p-6 glass-panel hover:border-brand-accent shadow-md hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-teal-50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900/40 flex items-center justify-center text-brand-accent text-xl shadow-inner">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <span class="px-2 py-0.5 text-[9px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-brand-borderDark">
+                                POPULAR
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2" data-i18n="cover2_title">Creator & Side-Hustle</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed mb-4" data-i18n="cover2_desc">
+                            Freelance professional liability, digital copyright protection, and workspace coverage built directly for independent streamers, devs, and artists.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-brand-borderDark flex items-center justify-between">
+                        <div>
+                            <span class="text-[9px] text-slate-400 uppercase tracking-widest block" data-i18n="card_from">Starts From</span>
+                            <span class="text-lg font-bold text-slate-900 dark:text-white">$12.50<span class="text-xs text-slate-500 dark:text-slate-400 font-normal">/mo</span></span>
+                        </div>
+                        <a href="#estimator" onclick="selectType('creator')" class="px-3.5 py-1.5 bg-slate-100 dark:bg-slate-900 hover:bg-brand-accent hover:text-white dark:hover:bg-brand-accent text-slate-700 dark:text-slate-300 font-bold text-[10px] rounded-lg uppercase tracking-wider transition-all duration-300" data-i18n="card_btn">
+                            Get Quote
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cover 3: EV Mobility -->
+                <div class="group relative rounded-2xl p-6 glass-panel hover:border-brand-accent shadow-md hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-slate-900 border border-emerald-100 dark:border-slate-700/50 flex items-center justify-center text-emerald-500 dark:text-emerald-400 text-xl shadow-inner">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <span class="px-2 py-0.5 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/20 rounded-md border border-emerald-200 dark:border-emerald-900/30">
+                                ECO-FIRST
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2" data-i18n="cover3_title">EV & Eco-Mobility Cover</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed mb-4" data-i18n="cover3_desc">
+                            Protection tailored for electric vehicles, e-bikes, and e-scooters. Covers battery degradation, public charger cable theft, and roadside assistance.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-brand-borderDark flex items-center justify-between">
+                        <div>
+                            <span class="text-[9px] text-slate-400 uppercase tracking-widest block" data-i18n="card_from">Starts From</span>
+                            <span class="text-lg font-bold text-slate-900 dark:text-white">$19.99<span class="text-xs text-slate-500 dark:text-slate-400 font-normal">/mo</span></span>
+                        </div>
+                        <a href="#estimator" onclick="selectType('mobility')" class="px-3.5 py-1.5 bg-slate-100 dark:bg-slate-900 hover:bg-brand-accent hover:text-white dark:hover:bg-brand-accent text-slate-700 dark:text-slate-300 font-bold text-[10px] rounded-lg uppercase tracking-wider transition-all duration-300" data-i18n="card_btn">
+                            Get Quote
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cover 4: Travel -->
+                <div class="group relative rounded-2xl p-6 glass-panel hover:border-brand-accent shadow-md hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900/40 flex items-center justify-center text-brand-primary text-xl shadow-inner">
+                                <i class="fa-solid fa-plane"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2" data-i18n="cover4_title">Global Wander Shield</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed mb-4" data-i18n="cover4_desc">
+                            Emergency global health coverage, electronic device travel damage, and automatic delay reimbursements for digital nomads exploring the globe.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-brand-borderDark flex items-center justify-between">
+                        <div>
+                            <span class="text-[9px] text-slate-400 uppercase tracking-widest block" data-i18n="card_from">Starts From</span>
+                            <span class="text-lg font-bold text-slate-900 dark:text-white">$8.00<span class="text-xs text-slate-500 dark:text-slate-400 font-normal">/mo</span></span>
+                        </div>
+                        <a href="#estimator" onclick="selectType('wander')" class="px-3.5 py-1.5 bg-slate-100 dark:bg-slate-900 hover:bg-brand-accent hover:text-white dark:hover:bg-brand-accent text-slate-700 dark:text-slate-300 font-bold text-[10px] rounded-lg uppercase tracking-wider transition-all duration-300" data-i18n="card_btn">
+                            Get Quote
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cover 5: Wellness -->
+                <div class="group relative rounded-2xl p-6 glass-panel hover:border-brand-accent shadow-md hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-teal-50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900/40 flex items-center justify-center text-brand-accent text-xl shadow-inner">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2" data-i18n="cover5_title">Mind & Body Wellness</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed mb-4" data-i18n="cover5_desc">
+                            Upgraded healthcare designed to cover online mental therapy, counseling sessions, gym membership benefits, and wellness consultations.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-brand-borderDark flex items-center justify-between">
+                        <div>
+                            <span class="text-[9px] text-slate-400 uppercase tracking-widest block" data-i18n="card_from">Starts From</span>
+                            <span class="text-lg font-bold text-slate-900 dark:text-white">$15.00<span class="text-xs text-slate-500 dark:text-slate-400 font-normal">/mo</span></span>
+                        </div>
+                        <a href="#estimator" onclick="selectType('wellness')" class="px-3.5 py-1.5 bg-slate-100 dark:bg-slate-900 hover:bg-brand-accent hover:text-white dark:hover:bg-brand-accent text-slate-700 dark:text-slate-300 font-bold text-[10px] rounded-lg uppercase tracking-wider transition-all duration-300" data-i18n="card_btn">
+                            Get Quote
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cover 6: Pet -->
+                <div class="group relative rounded-2xl p-6 glass-panel hover:border-brand-accent shadow-md hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-slate-900 border border-emerald-100 dark:border-slate-700/50 flex items-center justify-center text-emerald-500 dark:text-emerald-400 text-xl shadow-inner">
+                                <i class="fa-solid fa-paw"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2" data-i18n="cover6_title">Pet & Fur-Baby Shield</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed mb-4" data-i18n="cover6_desc">
+                            Protection covering up to 90% of veterinary clinic costs, accidents, emergency procedures, and online video consultations with skilled vets.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-brand-borderDark flex items-center justify-between">
+                        <div>
+                            <span class="text-[9px] text-slate-400 uppercase tracking-widest block" data-i18n="card_from">Starts From</span>
+                            <span class="text-lg font-bold text-slate-900 dark:text-white">$9.90<span class="text-xs text-slate-500 dark:text-slate-400 font-normal">/mo</span></span>
+                        </div>
+                        <a href="#estimator" onclick="selectType('pet')" class="px-3.5 py-1.5 bg-slate-100 dark:bg-slate-900 hover:bg-brand-accent hover:text-white dark:hover:bg-brand-accent text-slate-700 dark:text-slate-300 font-bold text-[10px] rounded-lg uppercase tracking-wider transition-all duration-300" data-i18n="card_btn">
+                            Get Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="estimator" class="py-20 relative bg-slate-100/50 dark:bg-brand-darker transition-colors duration-500">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="px-3 py-1 rounded-full bg-brand-accent/10 text-brand-accent text-xs font-bold uppercase tracking-wider" data-i18n="est_badge">
+                    Estimator Tool
+                </span>
+                <h2 class="text-3xl font-extrabold mt-3 text-slate-900 dark:text-white" data-i18n="est_title">
+                    Customize Your Protective Coverage
+                </h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm" data-i18n="est_desc">
+                    Adjust the parameters below to see your customized premium updated live with transparent parameters.
+                </p>
+            </div>
+
+            <!-- Main Interactive Calculator Panel -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Config Left -->
+                    <div class="space-y-6">
+                        <!-- Dropdown Select Category -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2" data-i18n="est_lbl_focus">Select Coverage Type</label>
+                            <select id="estimator-type" onchange="calculateLiveQuote()" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-brand-borderDark rounded-xl px-4 py-3.5 text-slate-800 dark:text-white text-sm focus:outline-none focus:border-brand-accent transition-all cursor-pointer shadow-sm">
+                                <option value="gadget">Gadget & Setup Shield</option>
+                                <option value="creator">Creator & Side-Hustle</option>
+                                <option value="mobility">EV & Eco-Mobility Cover</option>
+                                <option value="wander">Global Wander Shield</option>
+                                <option value="wellness">Mind & Body Wellness</option>
+                                <option value="pet">Pet & Fur-Baby Shield</option>
+                            </select>
+                        </div>
+
+                        <!-- Slider 1: Max coverage -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
+                                <span data-i18n="est_lbl_coverage">Max Coverage Value</span>
+                                <span id="val-coverage" class="text-brand-accent font-bold">$10,000</span>
+                            </div>
+                            <input type="range" id="slider-coverage" min="1000" max="50000" step="1000" value="10000" oninput="calculateLiveQuote()" class="w-full accent-brand-accent bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none h-1.5 cursor-pointer">
+                        </div>
+
+                        <!-- Slider 2: Deductible -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
+                                <span data-i18n="est_lbl_deductible">Your Deductible Amount</span>
+                                <span id="val-deductible" class="text-brand-primary font-bold">$250</span>
+                            </div>
+                            <input type="range" id="slider-deductible" min="0" max="1000" step="50" value="250" oninput="calculateLiveQuote()" class="w-full accent-brand-primary bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none h-1.5 cursor-pointer">
+                        </div>
+
+                        <!-- Add-on upgrades -->
+                        <div class="space-y-3 pt-2">
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" data-i18n="est_lbl_boosters">Upgrade Options</label>
+                            
+                            <!-- Upgrade 1 -->
+                            <label class="flex items-center gap-3 bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-brand-borderDark p-3 rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900 transition-all shadow-sm">
+                                <input type="checkbox" id="chk-zero-deduct" onchange="calculateLiveQuote()" class="w-4 h-4 rounded text-brand-accent bg-slate-200 dark:bg-slate-950 border-brand-borderDark focus:ring-0">
+                                <div class="text-xs">
+                                    <span class="font-bold text-slate-800 dark:text-white block" data-i18n="est_booster1_title">AI Payout System Guarantee</span>
+                                    <span class="text-slate-500 dark:text-slate-400" data-i18n="est_booster1_sub">Direct verification and instant claims (+ $3.00/mo)</span>
+                                </div>
+                            </label>
+
+                            <!-- Upgrade 2 -->
+                            <label class="flex items-center gap-3 bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-brand-borderDark p-3 rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900 transition-all shadow-sm">
+                                <input type="checkbox" id="chk-carbon" onchange="calculateLiveQuote()" class="w-4 h-4 rounded text-brand-accent bg-slate-200 dark:bg-slate-950 border-brand-borderDark focus:ring-0">
+                                <div class="text-xs">
+                                    <span class="font-bold text-slate-800 dark:text-white block" data-i18n="est_booster2_title">Eco Reforestation Pledge</span>
+                                    <span class="text-slate-500 dark:text-slate-400" data-i18n="est_booster2_sub">Plant 2 trees monthly with recognized global partners (+ $1.50/mo)</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Summary View Right -->
+                    <div class="flex flex-col justify-between bg-white dark:bg-slate-950/80 p-6 rounded-2xl border border-slate-200 dark:border-brand-borderDark relative overflow-hidden shadow-inner">
+                        <div>
+                            <span class="px-2.5 py-1 text-[9px] font-bold bg-brand-accent/10 text-brand-accent rounded-full uppercase tracking-wider block w-max mb-4" data-i18n="est_live_calc">
+                                Live Quote calculation
+                            </span>
+                            <p class="text-xs text-slate-400 uppercase tracking-widest font-semibold" data-i18n="est_lbl_premium">Your Monthly Premium</p>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight" id="estimated-price">$18.49</span>
+                                <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">/ mo</span>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Summary -->
+                        <div class="my-6 border-t border-slate-100 dark:border-brand-borderDark pt-6 space-y-3">
+                            <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                                <span data-i18n="est_summary_plan">Plan Selected:</span>
+                                <span id="summary-type" class="font-bold text-slate-800 dark:text-white">Gadget Cover</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                                <span data-i18n="est_summary_cap">Coverage Limit:</span>
+                                <span id="summary-coverage" class="font-bold text-slate-800 dark:text-white">$10,000</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                                <span data-i18n="est_summary_copay">Co-Pay Deductible:</span>
+                                <span id="summary-deductible" class="font-bold text-slate-800 dark:text-white">$250</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button onclick="handleCheckout()" class="w-full py-3.5 bg-gradient-to-r from-brand-accent to-brand-primary text-white font-bold text-sm rounded-xl tracking-wider uppercase transition-all duration-300 hover:opacity-90 shadow-md hover:-translate-y-0.5" data-i18n="est_btn_lock">
+                                Secure This Plan 🔐
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-24 relative overflow-hidden bg-slate-50/50 dark:bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-brand-primary/10 text-brand-primary text-xs font-bold uppercase tracking-wider" data-i18n="feat_badge">
+                        Smart Platform Benefit
+                    </span>
+                    <h2 class="text-3xl font-extrabold mt-4 text-slate-900 dark:text-white leading-tight" data-i18n="feat_title">
+                        Tailored Experience. <br>Zero Paperwork.
+                    </h2>
+                </div>
+                <p class="text-slate-500 dark:text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="feat_desc">
+                    We designed InsurePro to feel as responsive as modern online systems. Secure payouts, instant premium updates, and clear policies.
+                </p>
+            </div>
+
+            <!-- Features -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-panel p-6 sm:p-8 rounded-2xl shadow-sm hover:shadow-lg">
+                    <div class="w-10 h-10 rounded-lg bg-teal-50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900/30 flex items-center justify-center text-brand-accent text-lg mb-6">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="feat1_title">AI Smart Claims</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed" data-i18n="feat1_desc">
+                        File direct digital claims instantly. Our automated validation engine approves clean, simple submissions within two minutes.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-6 sm:p-8 rounded-2xl shadow-sm hover:shadow-lg">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900/30 flex items-center justify-center text-brand-primary text-lg mb-6">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="feat2_title">Sustainably Funded</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed" data-i18n="feat2_desc">
+                        We invest active reserves exclusively in green bonds and high-quality environmental sustainability initiatives.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-6 sm:p-8 rounded-2xl shadow-sm hover:shadow-lg">
+                    <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-slate-700 dark:text-slate-300 text-lg mb-6">
+                        <i class="fa-solid fa-pause"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="feat3_title">Flexible Policy Control</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed" data-i18n="feat3_desc">
+                        Need to stop coverage temporarily? Pause or resume your custom plans dynamically within your digital platform account interface.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 relative bg-slate-100/50 dark:bg-brand-darker border-t border-slate-200 dark:border-brand-borderDark transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="px-3 py-1 rounded-full bg-brand-accent/10 text-brand-accent text-xs font-bold uppercase tracking-wider" data-i18n="contact_badge">
+                    Our Offices
+                </span>
+                <h2 class="text-3xl font-extrabold mt-4 text-slate-900 dark:text-white" data-i18n="contact_title">
+                    Global Support Hubs
+                </h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm" data-i18n="contact_desc">
+                    Click locations on our global network map to contact localized representatives or send an inquiry form below.
+                </p>
+            </div>
+
+            <!-- Split Responsive Section: Left Map, Right Form -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left Column: Interactive World Map Node System -->
+                <div class="lg:col-span-7 glass-panel rounded-2xl p-6 border flex flex-col justify-between overflow-hidden relative shadow-lg">
+                    <div class="mb-4">
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-brand-accent"></i>
+                            <span data-i18n="contact_map_title">Interactive Location Map</span>
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-1" data-i18n="contact_map_sub">Select localized hub nodes below to route inquiries through local servers.</p>
+                    </div>
+
+                    <!-- Glowing World Map SVG -->
+                    <div class="relative w-full h-[280px] sm:h-[320px] flex items-center justify-center bg-white dark:bg-slate-950/80 rounded-2xl border border-slate-200 dark:border-brand-borderDark overflow-hidden shadow-inner">
+                        <svg class="w-full h-full opacity-40 dark:opacity-20" viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 100 H950 M50 200 H950 M50 300 H950 M50 400 H950" stroke="rgba(100,116,139,0.15)" stroke-width="1"/>
+                            <path d="M200 50 V450 M400 50 V450 M600 50 V450 M800 50 V450" stroke="rgba(100,116,139,0.15)" stroke-width="1"/>
+                            
+                            <!-- Continent shapes -->
+                            <rect x="150" y="80" width="180" height="150" rx="20" fill="rgba(100,116,139,0.08)" />
+                            <rect x="230" y="270" width="110" height="140" rx="20" fill="rgba(100,116,139,0.08)" />
+                            <rect x="440" y="80" width="140" height="110" rx="20" fill="rgba(100,116,139,0.08)" />
+                            <rect x="470" y="220" width="130" height="150" rx="25" fill="rgba(100,116,139,0.08)" />
+                            <rect x="620" y="90" width="220" height="210" rx="30" fill="rgba(100,116,139,0.08)" />
+                            <rect x="740" y="320" width="110" height="90" rx="20" fill="rgba(100,116,139,0.08)" />
+                        </svg>
+
+                        <!-- Glowing Node Pins -->
+                        <!-- San Francisco -->
+                        <button onclick="focusMapNode('sf')" class="absolute top-[28%] left-[22%] group flex items-center justify-center focus:outline-none">
+                            <span class="animate-ping absolute inline-flex h-5 w-5 rounded-full bg-brand-accent opacity-50"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-accent shadow-glow"></span>
+                            <span class="absolute hidden group-hover:block bottom-5 bg-slate-900 border border-brand-borderDark text-[9px] py-1 px-2 rounded-md text-white whitespace-nowrap z-20 shadow-lg">San Francisco HQ</span>
+                        </button>
+
+                        <!-- London -->
+                        <button onclick="focusMapNode('ldn')" class="absolute top-[24%] left-[49%] group flex items-center justify-center focus:outline-none">
+                            <span class="animate-ping absolute inline-flex h-5 w-5 rounded-full bg-brand-primary opacity-50"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-primary"></span>
+                            <span class="absolute hidden group-hover:block bottom-5 bg-slate-900 border border-brand-borderDark text-[9px] py-1 px-2 rounded-md text-white whitespace-nowrap z-20 shadow-lg">London Hub</span>
+                        </button>
+
+                        <!-- Mumbai -->
+                        <button onclick="focusMapNode('mum')" class="absolute top-[48%] left-[68%] group flex items-center justify-center focus:outline-none">
+                            <span class="animate-ping absolute inline-flex h-5 w-5 rounded-full bg-teal-500 opacity-50"></span>
+                            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-teal-500"></span>
+                            <span class="absolute hidden group-hover:block bottom-5 bg-slate-900 border border-brand-borderDark text-[9px] py-1 px-2 rounded-md text-white whitespace-nowrap z-20 shadow-lg">Mumbai Node</span>
+                        </button>
+
+                        <!-- Tokyo -->
+                        <button onclick="focusMapNode('tky')" class="absolute top-[32%] left-[78%] group flex items-center justify-center focus:outline-none">
+                            <span class="animate-ping absolute inline-flex h-5 w-5 rounded-full bg-brand-accent opacity-50"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-accent"></span>
+                            <span class="absolute hidden group-hover:block bottom-5 bg-slate-900 border border-brand-borderDark text-[9px] py-1 px-2 rounded-md text-white whitespace-nowrap z-20 shadow-lg">Tokyo Office</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Node Card Detail Displayed based on Selection -->
+                    <div id="map-detail-card" class="bg-white dark:bg-slate-950/90 p-4 rounded-xl border border-slate-200 dark:border-brand-borderDark mt-4 shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-brand-accent" id="hub-icon">
+                                <i class="fa-solid fa-city text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800 dark:text-white" id="hub-name">San Francisco HQ</h4>
+                                <p class="text-[10px] text-slate-500 dark:text-slate-400" id="hub-address">Market Street Suite 1400, SF, CA</p>
+                            </div>
+                            <div class="ml-auto text-right">
+                                <span class="text-[9px] px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/30 rounded-full font-bold">ONLINE</span>
+                                <span class="block text-[8px] text-slate-500 dark:text-slate-400 mt-1" id="hub-ping">Ping: 12ms</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Form -->
+                <div class="lg:col-span-5 glass-panel rounded-2xl p-6 sm:p-8 border flex flex-col justify-between shadow-lg">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2" data-i18n="contact_form_title">Dispatch Inquiry</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs mb-6" data-i18n="contact_form_desc">Get in touch directly for custom enterprise policy options or inquiries.</p>
+
+                        <form id="contact-form" onsubmit="submitInquiry(event)" class="space-y-4">
+                            <!-- Name -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1" data-i18n="form_lbl_name">Full Name</label>
+                                <input type="text" id="form-name" required placeholder="eg. Sarah Jenkins" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-brand-borderDark rounded-xl px-4 py-3 text-xs text-slate-800 dark:text-white focus:outline-none focus:border-brand-accent transition-all shadow-sm">
+                            </div>
+
+                            <!-- Email -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1" data-i18n="form_lbl_email">Email Address</label>
+                                <input type="email" id="form-email" required placeholder="eg. sarah@domain.com" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-brand-borderDark rounded-xl px-4 py-3 text-xs text-slate-800 dark:text-white focus:outline-none focus:border-brand-accent transition-all shadow-sm">
+                            </div>
+
+                            <!-- Subject -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1" data-i18n="form_lbl_subject">Inquiry Subject</label>
+                                <select id="form-subject" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-brand-borderDark rounded-xl px-4 py-3 text-xs text-slate-800 dark:text-white focus:outline-none focus:border-brand-accent transition-all cursor-pointer shadow-sm">
+                                    <option value="quote">Custom Coverage Quote</option>
+                                    <option value="claims">Claim Support Assistance</option>
+                                    <option value="partnership">Brand partnership program</option>
+                                </select>
+                            </div>
+
+                            <!-- Message -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1" data-i18n="form_lbl_msg">Message</label>
+                                <textarea id="form-message" rows="3" required placeholder="Describe your inquiry..." class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-brand-borderDark rounded-xl px-4 py-3 text-xs text-slate-800 dark:text-white focus:outline-none focus:border-brand-accent transition-all shadow-sm"></textarea>
+                            </div>
+
+                            <!-- Button -->
+                            <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand-accent to-brand-primary text-white font-bold text-xs rounded-xl tracking-wider uppercase transition-all duration-300 hover:opacity-90 flex items-center justify-center gap-2 shadow-md">
+                                <span data-i18n="form_btn_send">Send Message</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Success Feedback Card -->
+                    <div id="form-success-card" class="hidden bg-slate-50 dark:bg-slate-950/80 p-6 rounded-xl border border-teal-500 text-center space-y-4 shadow-inner">
+                        <div class="w-12 h-12 rounded-full bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-900/40 flex items-center justify-center text-teal-500 dark:text-teal-400 text-2xl mx-auto">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">Message Logged</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Our customer representative team has recorded your details and will write back to you shortly.</p>
+                        <button onclick="resetInquiryForm()" class="px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-brand-borderDark rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-150 transition-all">
+                            Submit New Message
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="fixed bottom-6 right-6 z-50">
+        <!-- Floating Chat Icon Indicator -->
+        <button onclick="toggleChat()" class="w-14 h-14 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/60 flex items-center justify-center text-brand-accent text-2xl shadow-2xl hover:scale-105 transition-all cursor-pointer relative z-50">
+            <i id="chat-icon-indicator" class="fa-solid fa-message"></i>
+            <span class="absolute top-0.5 right-0.5 h-3 w-3 bg-brand-primary rounded-full animate-pulse border border-white dark:border-slate-900"></span>
+        </button>
+
+        <!-- Chat Panel System -->
+        <div id="chat-panel" class="hidden absolute bottom-18 right-0 w-80 sm:w-96 glass-panel rounded-2xl shadow-2xl overflow-hidden flex flex-col z-40">
+            <!-- Chat Head -->
+            <div class="p-4 bg-gradient-to-r from-brand-accent via-brand-violet to-brand-primary flex items-center justify-between text-white">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-slate-950 flex items-center justify-center text-sm shadow-md animate-bounce">🤖</div>
+                    <div>
+                        <h4 class="text-xs font-bold leading-tight">InsurePro AI Copilot</h4>
+                        <span class="text-[8px] font-semibold text-slate-200 tracking-wide uppercase flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Connected to Gemini
+                        </span>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-slate-100 hover:text-white">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Messages Window -->
+            <div id="chat-messages" class="p-4 h-64 overflow-y-auto space-y-3 bg-slate-50 dark:bg-slate-950/80 text-xs text-slate-700 dark:text-slate-300">
+                <div class="flex gap-2 items-start">
+                    <div class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-900 flex items-center justify-center text-[10px]">🤖</div>
+                    <div class="bg-white dark:bg-slate-900 p-2.5 rounded-xl rounded-tl-none border border-slate-200/50 dark:border-brand-borderDark leading-relaxed shadow-sm">
+                        Hey there! I am your InsurePro helper, powered by live Google Gemini intelligence. Ask me anything about our custom protection plans (Gadgets, Pets, Nomads, etc.) or claim approvals!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pre-defined Context Chips -->
+            <div class="p-2 bg-slate-100/50 dark:bg-slate-900/50 border-t border-slate-200/50 dark:border-brand-borderDark flex gap-2 overflow-x-auto whitespace-nowrap">
+                <button onclick="sendQuickPrompt('Tell me about the Gadget & Setup Shield')" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900 text-[9px] text-brand-accent border border-slate-200 dark:border-brand-borderDark shadow-sm">Gadget Shield 💻</button>
+                <button onclick="sendQuickPrompt('Do you cover pet pre-existing conditions?')" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900 text-[9px] text-brand-accent border border-slate-200 dark:border-brand-borderDark shadow-sm">Pet Cover 🐾</button>
+                <button onclick="sendQuickPrompt('How do digital nomad claims work?')" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900 text-[9px] text-brand-accent border border-slate-200 dark:border-brand-borderDark shadow-sm">Nomad Cover ✈️</button>
+            </div>
+
+            <!-- Msg Input Area -->
+            <div class="p-2 border-t border-slate-200/50 dark:border-brand-borderDark bg-white dark:bg-slate-900 flex items-center gap-2">
+                <input type="text" id="chat-input" onkeydown="handleChatKeyPress(event)" placeholder="Ask Gemini..." class="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-brand-borderDark rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:outline-none focus:border-brand-accent">
+                <button onclick="sendChatMessage()" class="w-8 h-8 rounded-lg bg-slate-150 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-750 flex items-center justify-center text-brand-accent transition-colors">
+                    <i class="fa-solid fa-arrow-up text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white dark:bg-brand-darker border-t border-slate-200 dark:border-brand-borderDark pt-16 pb-12 relative transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <!-- Brand -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-accent to-brand-primary flex items-center justify-center text-white shadow">
+                        <i class="fa-solid fa-shield-halved text-sm"></i>
+                    </div>
+                    <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">InsurePro</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Sleek digital-first safety nets designed for peace of mind. Underwritten by authorized global insurance alliances. All rates are calculated live based on regional parameters.
+                </p>
+                <div class="flex items-center gap-3 pt-2">
+                    <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-850 text-slate-500 dark:text-slate-400 hover:text-brand-accent flex items-center justify-center transition-colors shadow-sm">
+                        <i class="fa-brands fa-twitter text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-850 text-slate-500 dark:text-slate-400 hover:text-brand-accent flex items-center justify-center transition-colors shadow-sm">
+                        <i class="fa-brands fa-instagram text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-850 text-slate-500 dark:text-slate-400 hover:text-brand-accent flex items-center justify-center transition-colors shadow-sm">
+                        <i class="fa-brands fa-linkedin-in text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div>
+                <h4 class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider mb-4">Core Covers</h4>
+                <ul class="space-y-2.5 text-xs text-slate-500 dark:text-slate-400">
+                    <li><a href="#insurance-types" class="hover:text-brand-accent transition-colors" data-i18n="cover1_title">Gadget & Setup Shield</a></li>
+                    <li><a href="#insurance-types" class="hover:text-brand-accent transition-colors" data-i18n="cover2_title">Creator & Side-Hustle</a></li>
+                    <li><a href="#insurance-types" class="hover:text-brand-accent transition-colors" data-i18n="cover3_title">EV & Eco-Mobility Cover</a></li>
+                    <li><a href="#insurance-types" class="hover:text-brand-accent transition-colors" data-i18n="cover4_title">Global Wander Shield</a></li>
+                </ul>
+            </div>
+
+            <!-- Links -->
+            <div>
+                <h4 class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider mb-4">Integrations</h4>
+                <ul class="space-y-2.5 text-xs text-slate-500 dark:text-slate-400">
+                    <li><a href="#" class="hover:text-brand-accent transition-colors">API Developer Access</a></li>
+                    <li><a href="#" class="hover:text-brand-accent transition-colors">Brokerage Login</a></li>
+                    <li><a href="#" class="hover:text-brand-accent transition-colors">Security Alliance Program</a></li>
+                    <li><a href="#" class="hover:text-brand-accent transition-colors">Sustainability Commitments</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div>
+                <h4 class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider mb-4">Regulatory Policy</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">
+                    Licensed and compliant with financial brokerage standards. AES 256-bit secure transaction encryption active.
+                </p>
+                <div class="flex flex-col gap-2">
+                    <span class="inline-flex items-center gap-2 text-[10px] text-slate-500 dark:text-slate-400">
+                        <i class="fa-solid fa-lock text-emerald-500"></i> SECURE HTTPS ENCRYPTED
+                    </span>
+                    <span class="inline-flex items-center gap-2 text-[10px] text-slate-500 dark:text-slate-400">
+                        <i class="fa-solid fa-scale-balanced text-brand-accent"></i> LICENSED UNDERWRITER
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-100 dark:border-brand-borderDark pt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-slate-500 gap-4">
+            <p>© 2026 InsurePro Inc. All rights reserved worldwide. Modern solutions for premium clients.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-slate-800 dark:hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-800 dark:hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification overlays -->
+    <div id="toast" class="fixed top-24 right-6 z-50 transform translate-x-80 opacity-0 transition-all duration-300 max-w-sm glass-panel p-4 rounded-xl border border-brand-accent flex items-center gap-3 shadow-2xl">
+        <div class="w-8 h-8 rounded-full bg-brand-accent/20 flex items-center justify-center text-brand-accent">
+            <i class="fa-solid fa-bell text-xs"></i>
+        </div>
+        <div>
+            <h5 class="text-xs font-bold text-slate-900 dark:text-white" id="toast-title">Notification</h5>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5" id="toast-message">Premium updated successfully.</p>
+        </div>
+        <button onclick="hideToast()" class="ml-auto text-slate-400 hover:text-slate-600">
+            <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+    </div>
+
+    <script>
+        // Multi-language translation dictionary mapping elements
+        const languageData = {
+            en: {
+                hero_sticker: "No Boring Forms ⚡",
+                nav_home: "Home",
+                nav_covers: "Covers",
+                nav_instaquote: "InstaQuote",
+                nav_features: "Features",
+                nav_hubs: "Hubs",
+                nav_assistant: "Ask AI Assistant",
+                nav_cta: "Get Covered",
+                hero_badge: "Zero Hassle • Pure Protection 🛡️",
+                hero_title_1: "Modern insurance",
+                hero_title_gradient: "built for you.",
+                hero_desc: "Simple protection. Pure peace of mind. Tailored setups shielding your laptop, workspace, clean travel, wellness, and pets. Honest coverage that speaks your language.",
+                hero_cta_build: "Build Your Cover ✨",
+                hero_cta_explore: "Explore Covers",
+                metric_claims: "Claims Handled ⏳",
+                metric_digital: "Digital Platform 📱",
+                metric_rating: "Happy Customers ⭐",
+                metric_savings_label: "Estimated Total Savings",
+                tag_active: "Active",
+                hero_btn_claim: "Simulate Payout",
+                covers_badge: "Our Protection Portfolio",
+                covers_title: "Transparent Coverages Created For Real Life",
+                covers_desc: "Skip the archaic terminology and long phone queues. We protect what you actually use with simple, customized plans.",
+                card_from: "Starts From",
+                card_btn: "Get Quote",
+                cover1_title: "Gadget & Setup Shield",
+                cover1_desc: "Protection for your iPhone, high-end PC setup, cameras, and gear against drops, accidental liquid spills, screen smashes, and theft.",
+                cover2_title: "Creator & Side-Hustle",
+                cover2_desc: "Freelance professional liability, digital copyright protection, and workspace coverage built directly for independent streamers, devs, and artists.",
+                cover3_title: "EV & Eco-Mobility Cover",
+                cover3_desc: "Protection tailored for electric vehicles, e-bikes, and e-scooters. Covers battery degradation, public charger cable theft, and roadside assistance.",
+                cover4_title: "Global Wander Shield",
+                cover4_desc: "Emergency global health coverage, electronic device travel damage, and automatic delay reimbursements for digital nomads exploring the globe.",
+                cover5_title: "Mind & Body Wellness",
+                cover5_desc: "Upgraded healthcare designed to cover online mental therapy, counseling sessions, gym membership benefits, and wellness consultations.",
+                cover6_title: "Pet & Fur-Baby Shield",
+                cover6_desc: "Protection covering up to 90% of veterinary clinic costs, accidents, emergency procedures, and online video consultations with skilled vets.",
+                est_badge: "Estimator Tool",
+                est_title: "Customize Your Protective Coverage",
+                est_desc: "Adjust the parameters below to see your customized premium updated live with transparent parameters.",
+                est_lbl_focus: "Select Coverage Type",
+                est_lbl_coverage: "Max Coverage Value",
+                est_lbl_deductible: "Your Deductible Amount",
+                est_lbl_boosters: "Upgrade Options",
+                est_booster1_title: "AI Payout System Guarantee",
+                est_booster1_sub: "Direct verification and instant claims (+ $3.00/mo)",
+                est_booster2_title: "Eco Reforestation Pledge",
+                est_booster2_sub: "Plant 2 trees monthly with recognized global partners (+ $1.50/mo)",
+                est_live_calc: "Live Quote calculation",
+                est_lbl_premium: "Your Monthly Premium",
+                est_summary_plan: "Plan Selected:",
+                est_summary_cap: "Coverage Limit:",
+                est_summary_copay: "Co-Pay Deductible:",
+                est_btn_lock: "Secure This Plan 🔐",
+                feat_badge: "Smart Platform Benefit",
+                feat_title: "Tailored Experience. Zero Paperwork.",
+                feat_desc: "We designed InsurePro to feel as responsive as modern online systems. Secure payouts, instant premium updates, and clear policies.",
+                feat1_title: "AI Smart Claims",
+                feat1_desc: "File direct digital claims instantly. Our automated validation engine approves clean, simple submissions within two minutes.",
+                feat2_title: "Sustainably Funded",
+                feat2_desc: "We invest active reserves exclusively in green bonds and high-quality environmental sustainability initiatives.",
+                feat3_title: "Flexible Policy Control",
+                feat3_desc: "Need to stop coverage temporarily? Pause or resume your custom plans dynamically within your digital platform account interface.",
+                contact_badge: "Our Offices",
+                contact_title: "Global Support Hubs",
+                contact_desc: "Click locations on our global network map to contact localized representatives or send an inquiry form below.",
+                contact_map_title: "Interactive Location Map",
+                contact_map_sub: "Select localized hub nodes below to route inquiries through local servers.",
+                contact_form_title: "Dispatch Inquiry",
+                contact_form_desc: "Get in touch directly for custom enterprise policy options or inquiries.",
+                form_lbl_name: "Full Name",
+                form_lbl_email: "Email Address",
+                form_lbl_subject: "Inquiry Subject",
+                form_lbl_msg: "Message",
+                form_btn_send: "Send Message"
+            },
+            hi: {
+                hero_sticker: "कोई उबाऊ कागजी काम नहीं ⚡",
+                nav_home: "होम",
+                nav_covers: "कवर श्रेणियाँ",
+                nav_instaquote: "क्विक-कोट",
+                nav_features: "विशेषताएं",
+                nav_hubs: "हमारे हब",
+                nav_assistant: "एआई सहायक",
+                nav_cta: "सुरक्षा योजना लें",
+                hero_badge: "शून्य झंझट • पूर्ण सुरक्षा 🛡️",
+                hero_title_1: "आधुनिक बीमा",
+                hero_title_gradient: "सिर्फ आपके लिए निर्मित।",
+                hero_desc: "सरल सुरक्षा। पूर्ण मन की शांति। आपके लैपटॉप, कार्यक्षेत्र, पर्यावरण यात्रा, स्वास्थ्य और पालतू जानवरों की सुरक्षा के लिए विशेष योजनाएं। ऐसी ईमानदारी पूर्ण सुरक्षा जो आपकी भाषा बोलती है।",
+                hero_cta_build: "अपनी योजना बनाएं ✨",
+                hero_cta_explore: "योजनाएं देखें",
+                metric_claims: "सुलझाए गए दावे ⏳",
+                metric_digital: "पूर्णतः डिजिटल 📱",
+                metric_rating: "संतुष्ट ग्राहक ⭐",
+                metric_savings_label: "अनुमानित कुल बचत",
+                tag_active: "सक्रिय",
+                hero_btn_claim: "दावा सिमुलेशन",
+                covers_badge: "हमारी सुरक्षा पोर्टफोलियो",
+                covers_title: "वास्तविक जीवन के लिए बनाए गए पारदर्शी कवर",
+                covers_desc: "पुराने तौर-तरीकों और फोन की लंबी कतारों को छोड़ें। हम सरल, कस्टमाइज़्ड योजनाओं के साथ उन चीज़ों की रक्षा करते हैं जिनका आप वास्तव में उपयोग करते हैं।",
+                card_from: "शुरुआती कीमत",
+                card_btn: "कोट प्राप्त करें",
+                cover1_title: "गैजेट और सेटअप सुरक्षा",
+                cover1_desc: "आपके आईफोन, हाई-एंड कंप्यूटर, कैमरे और उपकरणों के लिए आकस्मिक पानी गिरने, स्क्रीन टूटने और चोरी के विरुद्ध पूर्ण सुरक्षा।",
+                cover2_title: "क्रिएटर और साइड-हसल",
+                cover2_desc: "स्वतंत्र स्ट्रीमर्स, डेवलपर्स और कलाकारों के लिए पेशेवर दायित्व, डिजिटल कॉपीराइट सुरक्षा और कार्यक्षेत्र का कवर।",
+                cover3_title: "ईवी और इको-मोबिलिटी कवर",
+                cover3_desc: "इलेक्ट्रिक वाहनों, ई-बाइक और ई-स्कूटर के लिए विशेष। बैटरी खराब होने, चार्जर केबल चोरी और सड़क किनारे सहायता को कवर करता है।",
+                cover4_title: "ग्लोबल वांडर शील्ड",
+                cover4_desc: "दुनिया भर में यात्रा करने वाले डिजिटल खानाबदोशों (नोमाड्स) के लिए आपातकालीन चिकित्सा और इलेक्ट्रॉनिक उपकरण क्षति कवर।",
+                cover5_title: "माइंड एंड बॉडी वेलनेस",
+                cover5_desc: "ऑनलाइन मानसिक चिकित्सा सत्र, परामर्श, जिम सदस्यता लाभ और समग्र स्वास्थ्य परामर्श को कवर करने के लिए अपग्रेड किया गया स्वास्थ्य बीमा।",
+                cover6_title: "पेट और फर-बेबी शील्ड",
+                cover6_desc: "पशु चिकित्सालयों के खर्चों, दुर्घटनाओं, आपातकालीन प्रक्रियाओं और अनुभवी डॉक्टरों से ऑनलाइन परामर्श के लिए 90% तक की कवरेज।",
+                est_badge: "मूल्यांकन उपकरण",
+                est_title: "अपनी कवरेज कस्टमाइज़ करें",
+                est_desc: "पारदर्शी विकल्पों के साथ लाइव गणना देखने के लिए नीचे दिए गए पैमानों को समायोजित करें।",
+                est_lbl_focus: "कवरेज श्रेणी चुनें",
+                est_lbl_coverage: "अधिकतम सुरक्षा मूल्य",
+                est_lbl_deductible: "आपकी डिडक्टिबल (खुद का) भुगतान राशि",
+                est_lbl_boosters: "अपग्रेड विकल्प",
+                est_booster1_title: "एआई भुगतान प्रणाली गारंटी",
+                est_booster1_sub: "त्वरित सत्यापन और तत्काल स्वीकृतियां (+ $3.00/माह)",
+                est_booster2_title: "पारिस्थितिकी वनारोपण प्रतिज्ञा",
+                est_booster2_sub: "प्रसिद्ध वैश्विक संस्थाओं के साथ प्रति माह 2 पौधे लगाएं (+ $1.50/माह)",
+                est_live_calc: "लाइव प्रीमियम गणना",
+                est_lbl_premium: "आपका मासिक प्रीमियम",
+                est_summary_plan: "चुनी गई योजना:",
+                est_summary_cap: "सुरक्षा सीमा:",
+                est_summary_copay: "सह-भुगतान डिडक्टिबल:",
+                est_btn_lock: "इस योजना को सुरक्षित करें 🔐",
+                feat_badge: "स्मार्ट प्लेटफॉर्म का लाभ",
+                feat_title: "अनुकूलित अनुभव। शून्य कागजी कार्रवाई।",
+                feat_desc: "हमने इन्स्योरप्रो को आज के डिजिटल समय की तरह तेज और सहज बनाया है। त्वरित भुगतान, पारदर्शी नीतियां और लाइव कस्टमाइज़ेशन।",
+                feat1_title: "एआई स्मार्ट दावे",
+                feat1_desc: "बिना किसी कार्यालय चक्कर के डिजिटल दावा फाइल करें। हमारा ऑटोमेटेड सिस्टम दो मिनट में सरल दावों को मंजूरी देता है।",
+                feat2_title: "पर्यावरण अनुकूल निवेश",
+                feat2_desc: "हम अपने फंड का निवेश केवल टिकाऊ ग्रीन बॉन्ड और पर्यावरणीय स्थिरता से जुड़ी परियोजनाओं में करते हैं।",
+                feat3_title: "लचीला नियंत्रण",
+                feat3_desc: "यात्रा या काम रुकने पर बीमा को कुछ समय के लिए रोकें। अपने डैशबोर्ड से जब चाहें बीमा पॉज या चालू करें।",
+                contact_badge: "हमारे कार्यालय",
+                contact_title: "वैश्विक सहायता केंद्र",
+                contact_desc: "स्थानीय सहायता टीम से संपर्क करने के लिए हमारे डिजिटल मानचित्र पर देशों के नोड्स पर क्लिक करें या नीचे फॉर्म भरें।",
+                contact_map_title: "इंटरएक्टिव लोकेशन मैप",
+                contact_map_sub: "स्थानीय सर्वरों के माध्यम से सीधे संपर्क स्थापित करने के लिए चमकते हुए नोड्स को चुनें।",
+                contact_form_title: "अपनी पूछताछ भेजें",
+                contact_form_desc: "कस्टम सुरक्षा योजनाओं या दावों के संबंध में पूछताछ के लिए सीधे फॉर्म भेजें।",
+                form_lbl_name: "पूरा नाम",
+                form_lbl_email: "ईमेल पता",
+                form_lbl_subject: "पूछताछ का विषय",
+                form_lbl_msg: "संदेश",
+                form_btn_send: "संदेश भेजें"
+            },
+            gu: {
+                hero_sticker: "કોઈ કંટાળાજનક કાગળિયા નહિ ⚡",
+                nav_home: "હોમ",
+                nav_covers: "કવરેજ પ્રકાર",
+                nav_instaquote: "ઇન્સ્ટા-કોટ",
+                nav_features: "વિશેષતાઓ",
+                nav_hubs: "કનેક્ટ હબ",
+                nav_assistant: "એઆઈ આસિસ્ટન્ટ",
+                nav_cta: "સુરક્ષા મેળવો",
+                hero_badge: "ઝીરો ઝંઝટ • પ્યોર પ્રોટેક્શન 🛡️",
+                hero_title_1: "નવી પેઢીનું વીમો",
+                hero_title_gradient: "ખાસ તમારા માટે નિર્મિત.",
+                hero_desc: "સરળ પ્રોટેક્શન. સંપૂર્ણ માનસિક શાંતિ. તમારા લેપટોપ, વર્કસ્પેસ, ઈકો ટ્રાવેલ, આરોગ્ય અને પાળતુ પ્રાણીઓની રક્ષા માટે ખાસ યોજનાઓ. એવી સુરક્ષા જે તમારી ભાષા સમજે છે.",
+                hero_cta_build: "યોજના કસ્ટમાઇઝ કરો ✨",
+                hero_cta_explore: "યોજનાઓ જુઓ",
+                metric_claims: "ચૂકવાયેલા દાવાઓ ⏳",
+                metric_digital: "૧૦૦% ડિજિટલ 📱",
+                metric_rating: "ખુશ ગ્રાહકો ⭐",
+                metric_savings_label: "અંદાજિત કુલ બચત",
+                tag_active: "સક્રિય",
+                hero_btn_claim: "દાવા સિમ્યુલેશન",
+                covers_badge: "અમારો પ્રોટેક્શન પોર્ટફોલિયો",
+                covers_title: "વાસ્તવિક જીવન માટે રચાયેલ પારદર્શક કવરેજ",
+                covers_desc: "જૂની પદ્ધતિઓ અને લાંબી ફોન કતારોને છોડો. અમે તમારી જે જરૂરિયાતની વસ્તુઓ છે તેની રક્ષા કરીએ છીએ.",
+                card_from: "શરૂઆતની કિંમત",
+                card_btn: "ક્વોટ મેળવો",
+                cover1_title: "ગેજેટ અને સેટઅપ પ્રોટેક્શન",
+                cover1_desc: "તમારા આઇફોન, હાઇ-એન્ડ પીસી સેટઅપ, કેમેરા અને ગેજેટ્સને અકસ્માતથી પડવા કે પ્રવાહી ઢોળાવ સામે સંપૂર્ણ સુરક્ષા.",
+                cover2_title: "ક્રિએટર અને સાઇડ-હસલ",
+                cover2_desc: "સ્વતંત્ર સ્ટ્રીમર્સ, ડેવલપર્સ અને કલાકારો માટે પ્રોફેશનલ લાયબિલિટી, ડિજિટલ કૉપિરાઇટ સુરક્ષા અને વર્કસ્પેસ કવર.",
+                cover3_title: "ઈવી અને ઈકો-મોબિલિટી કવર",
+                cover3_desc: "ઇલેક્ટ્રિક વાહનો, ઇ-બાઇક અને ઇ-સ્કૂટર માટે ખાસ કવર. બેટરી ડેમેજ, ચાર્જર કેબલ ચોરી અને રસ્તા પર સહાય પૂરી પાડે છે.",
+                cover4_title: "ગ્લોબલ વાન્ડર શીલ્ડ",
+                cover4_desc: "વિશ્વભરમાં મુસાફરી કરતા ડિજિટલ નોમેડ્સ (ભટકતા પ્રોફેશનલ્સ) માટે ઇમરજન્સી મેડિકલ અને ઇલેક્ટ્રોનિક ગેજેટ ડેમેજ કવર.",
+                cover5_title: "માઇન્ડ એન્ડ બોડી વેલનેસ",
+                cover5_desc: "ઓનલાઈન થેરાપી સત્રો, પર્સનલ કાઉન્સેલિંગ, જિમ સભ્યપદ લાભો અને વેલનેસ કન્સલ્ટેશન કવર કરતું હેલ્થ વીમો.",
+                cover6_title: "પેટ અને ફર-બેબી શીલ્ડ",
+                cover6_desc: "વેટરનરી ક્લિનિકના ખર્ચાઓ, અકસ્માતો અને ડોકટરો સાથે સીધા ઓનલાઈન વિડીયો કન્સલ્ટેશન માટે 90% સુધી કવરેજ.",
+                est_badge: "પ્રીમિયમ કેલ્ક્યુલેટર",
+                est_title: "યોજના તમારી રીતે બનાવો",
+                est_desc: "લાઇવ પ્રીમિયમ કિંમતો પારદર્શક રીતે જોવા માટે નીચેના સ્લાઇડર્સને ફેરવો.",
+                est_lbl_focus: "યોજનાનો પ્રકાર પસંદ કરો",
+                est_lbl_coverage: "મહત્તમ વીમા રકમ",
+                est_lbl_deductible: "તમારી પોતાની ચૂકવણી રકમ",
+                est_lbl_boosters: "વધારાના અપગ્રેડ્સ",
+                est_booster1_title: "એઆઈ ચૂકવણી સિસ્ટમ ગેરંટી",
+                est_booster1_sub: "ડાયરેક્ટ વેરિફિકેશન અને ત્વરિત દાવાની મંજૂરી (+ $3.00/મહિને)",
+                est_booster2_title: "ઈકો વનીકરણ પ્રતિજ્ઞા",
+                est_booster2_sub: "પ્રતિષ્ઠિત ગ્લોબલ સંસ્થાઓની મદદથી દર મહિને ૨ વૃક્ષો વાવો (+ $1.50/મહિને)",
+                est_live_calc: "લાઇવ ગણતરી ચાલુ છે",
+                est_lbl_premium: "તમારું માસિક પ્રીમિયમ",
+                est_summary_plan: "પસંદ કરેલ પ્લાન:",
+                est_summary_cap: "મહત્તમ કવરેજ સીમા:",
+                est_summary_copay: "ડિડક્ટિબલ કો-પે:",
+                est_btn_lock: "આ પ્લાન લોક કરો 🔐",
+                feat_badge: "સ્માર્ટ પ્લેટફોર્મના ફાયદા",
+                feat_title: "ઝીરો કાગળકામ. ઇન્સ્ટન્ટ પ્રોસેસ.",
+                feat_desc: "અમે ઇન્શ્યોરપ્રોને આજના સમયની સ્પીડ મુજબ ડિઝાઇન કર્યું છે. ત્વરિત મંજૂરીઓ, પારદર્શક નીતિઓ અને ફ્લેક્સિબલ કંટ્રોલ.",
+                feat1_title: "એઆઈ સ્માર્ટ ક્લેમ્સ",
+                feat1_desc: "સીધા જ ઓનલાઇન અપીલ દાખલ કરો. અમારું ઓટોમેટેડ વેરિફિકેશન મશીન માત્ર બે મિનિટમાં ક્લેમ મંજૂર કરે છે.",
+                feat2_title: "પર્યાવરણની સુરક્ષા",
+                feat2_desc: "અમે અમારા ફંડનું રોકાણ ફક્ત રિન્યુએબલ ગ્રીન બોન્ડ્સ અને પર્યાવરણીય પ્રોજેક્ટ્સમાં કરીએ છીએ.",
+                feat3_title: "ફ્લેક્સિબલ પોલિસી પોઝ",
+                feat3_desc: "મુસાફરી કે જરૂરિયાત ના હોય ત્યારે તમારો પ્રીમિયમ પ્લાન થોડા સમય માટે તમારા ડેશબોર્ડ પરથી હોલ્ડ પર મૂકો.",
+                contact_badge: "અમારી ઓફિસો",
+                contact_title: "ગ્લોબલ કનેક્ટ હબ",
+                contact_desc: "ઓફિસની વિગતો જોવા અને સીધા જોડાવા માટે નકશા પર ક્લિક કરો અથવા નીચે આપેલું ફોર્મ ભરો.",
+                contact_map_title: "ઇન્ટરેક્ટિવ લોકેશન મેપ",
+                contact_map_sub: "સ્થાનિક સર્વર્સ દ્વારા સીધા અધિકારીઓ સાથે જોડાવા માટે પ્રકાશિત બિંદુઓ પસંદ કરો.",
+                contact_form_title: "પૂછપરછ ફોર્મ",
+                contact_form_desc: "ખાસ કસ્ટમ યોજનાઓ અથવા દાવા સંબંધિત સીધી પૂછપરછ મોકલો.",
+                form_lbl_name: "પૂરું નામ",
+                form_lbl_email: "ઈમેલ સરનામું",
+                form_lbl_subject: "પૂછપરછનો વિષય",
+                form_lbl_msg: "સંદેશ",
+                form_btn_send: "સંદેશ મોકલો"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function toggleTheme() {
+            const htmlElement = document.documentElement;
+            const btnIcon = document.getElementById('theme-btn-icon');
+            const btnIconMobile = document.getElementById('theme-btn-icon-mobile');
+
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                htmlElement.classList.add('light');
+                btnIcon.className = "fa-solid fa-moon";
+                btnIconMobile.className = "fa-solid fa-moon text-xs";
+                showToast("Theme Configured", "Daytime light mode activated.");
+            } else {
+                htmlElement.classList.remove('light');
+                htmlElement.classList.add('dark');
+                btnIcon.className = "fa-solid fa-sun";
+                btnIconMobile.className = "fa-solid fa-sun text-xs";
+                showToast("Theme Configured", "Premium Dark Slate theme activated.");
+            }
+        }
+
+        function changeLanguage(langKey) {
+            currentLang = langKey;
+            
+            document.getElementById('lang-selector').value = langKey;
+            document.getElementById('lang-selector-mobile').value = langKey;
+
+            const translationElements = document.querySelectorAll('[data-i18n]');
+            translationElements.forEach(element => {
+                const translationKey = element.getAttribute('data-i18n');
+                if (languageData[langKey] && languageData[langKey][translationKey]) {
+                    if (element.tagName === 'INPUT' && element.placeholder) {
+                        element.placeholder = languageData[langKey][translationKey];
+                    } else {
+                        element.innerText = languageData[langKey][translationKey];
+                    }
+                }
+            });
+
+            calculateLiveQuote();
+            showToast("Language Switch", `Interface language changed to ${langKey === 'en' ? 'English' : langKey === 'hi' ? 'हिन्दी' : 'ગુજરાતી'}.`);
+        }
+
+        // Global Hub Locations Data
+        const hubs = {
+            sf: {
+                name: "San Francisco HQ (Main Hub)",
+                address: "Market Street Suite 1400, SF, CA",
+                ping: "12ms",
+                icon: "fa-city"
+            },
+            ldn: {
+                name: "London Hub (Euro Support)",
+                address: "Shoreditch High St, London E1",
+                ping: "78ms",
+                icon: "fa-circle-dot"
+            },
+            mum: {
+                name: "Mumbai & West Coast Support Node",
+                address: "Bandra Kurla Complex, Mumbai, MH",
+                ping: "15ms",
+                icon: "fa-building-columns"
+            },
+            tky: {
+                name: "Tokyo Hub (Asia-Pacific Ops)",
+                address: "Shibuya Crossing 2-Chome, Tokyo",
+                ping: "112ms",
+                icon: "fa-landmark"
+            }
+        };
+
+        // Mobile Menu controls
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        function focusMapNode(nodeKey) {
+            const hub = hubs[nodeKey];
+            if (!hub) return;
+
+            document.getElementById('hub-name').innerText = hub.name;
+            document.getElementById('hub-address').innerText = hub.address;
+            document.getElementById('hub-ping').innerText = `Ping: ${hub.ping}`;
+            
+            const iconContainer = document.getElementById('hub-icon');
+            iconContainer.innerHTML = `<i class="fa-solid ${hub.icon} text-sm"></i>`;
+
+            showToast("Hub Configured", `Connection routed through ${hub.name}.`);
+        }
+
+        function calculateLiveQuote() {
+            const type = document.getElementById('estimator-type').value;
+            const coverage = parseFloat(document.getElementById('slider-coverage').value);
+            const deductible = parseFloat(document.getElementById('slider-deductible').value);
+            const isInstantPayout = document.getElementById('chk-zero-deduct').checked;
+            const isCarbonOffset = document.getElementById('chk-carbon').checked;
+
+            let baseRate = 4.99;
+            let typeLabel = "Gadget & Setup Shield";
+
+            if (currentLang === 'hi') {
+                switch(type) {
+                    case 'gadget': baseRate = 4.99; typeLabel = "गैजेट सुरक्षा"; break;
+                    case 'creator': baseRate = 12.50; typeLabel = "क्रिएटर सुरक्षा"; break;
+                    case 'mobility': baseRate = 19.99; typeLabel = "ईवी सुरक्षा"; break;
+                    case 'wander': baseRate = 8.00; typeLabel = "ग्लोबल ट्रैवल सुरक्षा"; break;
+                    case 'wellness': baseRate = 15.00; typeLabel = "स्वास्थ्य सुरक्षा"; break;
+                    case 'pet': baseRate = 9.90; typeLabel = "पालतू सुरक्षा"; break;
+                }
+            } else if (currentLang === 'gu') {
+                switch(type) {
+                    case 'gadget': baseRate = 4.99; typeLabel = "ગેજેટ સુરક્ષા"; break;
+                    case 'creator': baseRate = 12.50; typeLabel = "ક્રિએટર સુરક્ષા"; break;
+                    case 'mobility': baseRate = 19.99; typeLabel = "ઈવી મોબિલિટી"; break;
+                    case 'wander': baseRate = 8.00; typeLabel = "વાન્ડર શીલ્ડ"; break;
+                    case 'wellness': baseRate = 15.00; typeLabel = "બોડી વેલનેસ"; break;
+                    case 'pet': baseRate = 9.90; typeLabel = "પેટ શીલ્ડ"; break;
+                }
+            } else {
+                switch(type) {
+                    case 'gadget': baseRate = 4.99; typeLabel = "Gadget & Setup Shield"; break;
+                    case 'creator': baseRate = 12.50; typeLabel = "Creator & Side-Hustle"; break;
+                    case 'mobility': baseRate = 19.99; typeLabel = "EV & Eco-Mobility Cover"; break;
+                    case 'wander': baseRate = 8.00; typeLabel = "Global Wander Shield"; break;
+                    case 'wellness': baseRate = 15.00; typeLabel = "Mind & Body Wellness"; break;
+                    case 'pet': baseRate = 9.90; typeLabel = "Pet & Fur-Baby Shield"; break;
+                }
+            }
+
+            const coverageMultiplier = (coverage / 1000) * 0.12;
+            const deductibleDiscount = (deductible / 100) * 0.28;
+            
+            let premium = baseRate + coverageMultiplier - deductibleDiscount;
+            if (isInstantPayout) premium += 3.00;
+            if (isCarbonOffset) premium += 1.50;
+
+            if (premium < 3.00) premium = 3.00;
+
+            const formattedPremium = `$${premium.toFixed(2)}`;
+            const formattedCoverage = `$${coverage.toLocaleString()}`;
+            const formattedDeductible = `$${deductible.toLocaleString()}`;
+
+            document.getElementById('estimated-price').innerText = formattedPremium;
+            document.getElementById('val-coverage').innerText = formattedCoverage;
+            document.getElementById('val-deductible').innerText = formattedDeductible;
+
+            document.getElementById('summary-type').innerText = typeLabel;
+            document.getElementById('summary-coverage').innerText = formattedCoverage;
+            document.getElementById('summary-deductible').innerText = formattedDeductible;
+        }
+
+        function selectType(typeKey) {
+            document.getElementById('estimator-type').value = typeKey;
+            calculateLiveQuote();
+            showToast("Plan Preset Loaded", `Selected ${typeKey} insurance parameters.`);
+            document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleCheckout() {
+            const planName = document.getElementById('summary-type').innerText;
+            const finalPrice = document.getElementById('estimated-price').innerText;
+            showToast("Checkout Initiated", `Securing custom ${planName} setup at ${finalPrice}/mo.`);
+        }
+
+        function simulateQuickClaim() {
+            showToast("Verifying Status", "Scanning platform smart receipts...");
+            setTimeout(() => {
+                showToast("Payout Pre-Authorized 🎉", "$180 repair credit directly routed to your platform wallet.");
+            }, 2000);
+        }
+
+        function submitInquiry(event) {
+            event.preventDefault();
+            const clientName = document.getElementById('form-name').value;
+            
+            document.getElementById('contact-form').classList.add('hidden');
+            document.getElementById('form-success-card').classList.remove('hidden');
+
+            showToast("Inquiry Dispatched", `Secure ticket generated for ${clientName}.`);
+        }
+
+        function resetInquiryForm() {
+            document.getElementById('contact-form').reset();
+            document.getElementById('contact-form').classList.remove('hidden');
+            document.getElementById('form-success-card').classList.add('hidden');
+        }
+
+        // Custom Toasts Utilities
+        let toastTimeout;
+        function showToast(title, message) {
+            clearTimeout(toastTimeout);
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-message').innerText = message;
+            
+            toast.classList.remove('translate-x-80', 'opacity-0');
+            
+            toastTimeout = setTimeout(() => {
+                hideToast();
+            }, 3500);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('translate-x-80', 'opacity-0');
+        }
+
+        function toggleChat() {
+            const chatPanel = document.getElementById('chat-panel');
+            chatPanel.classList.toggle('hidden');
+            if (!chatPanel.classList.contains('hidden')) {
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        function openChat() {
+            const chatPanel = document.getElementById('chat-panel');
+            chatPanel.classList.remove('hidden');
+            const chatInput = document.getElementById('chat-input');
+            chatInput.focus();
+            chatInput.classList.add('ring-2', 'ring-brand-accent');
+            setTimeout(() => {
+                chatInput.classList.remove('ring-2', 'ring-brand-accent');
+            }, 1000);
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function sendQuickPrompt(promptText) {
+            document.getElementById('chat-input').value = promptText;
+            sendChatMessage();
+        }
+
+        function renderMarkdownToHtml(markdownText) {
+            if (!markdownText) return "";
+            let html = markdownText;
+            html = html.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            html = html.replace(/\*\*(.*?)\*\*/g, "<strong class='font-bold text-slate-900 dark:text-white'>$1</strong>");
+            html = html.replace(/\*(.*?)\*/g, "<em class='italic'>$1</em>");
+            html = html.replace(/^\s*[-*]\s+(.+)$/gm, "<li class='list-disc ml-4 my-1'>$1</li>");
+            html = html.replace(/\n/g, "<br>");
+            return html;
+        }
+
+        // Fallback responder to guarantee working status offline/no key
+        function generateLocalFallbackResponse(inputStr) {
+            const normalizedQuery = inputStr.toLowerCase();
+            const calculatedPremium = document.getElementById('estimated-price').innerText;
+            const activePlan = document.getElementById('summary-type').innerText;
+            
+            if (normalizedQuery.includes('laptop') || normalizedQuery.includes('gadget') || normalizedQuery.includes('phone') || normalizedQuery.includes('computer') || normalizedQuery.includes('setup') || normalizedQuery.includes('screen')) {
+                if (currentLang === 'hi') {
+                    return `हमारा **गैजेट सेटअप शील्ड** केवल $4.99/माह से शुरू होता है! यह आपके स्क्रीन टूटने, आकस्मिक पानी गिरने और चोरी को भी कवर करता है। आपका वर्तमान गणना प्रीमियम **${calculatedPremium}** है। कस्टमाइज़ करने के लिए ऊपर दिए गए कैलकुलेटर का उपयोग करें।`;
+                } else if (currentLang === 'gu') {
+                    return `અમારું **ગેજેટ અને સેટઅપ પ્રોટેક્શન** ફક્ત $4.99/મહિને શરૂ થાય છે! તે પાણી ઢોળાવ, અકસ્માતથી પડવા કે સ્ક્રીન તૂટવા સામે રક્ષા આપે છે. તમારું ચાલુ ગણતરી કરેલ પ્રીમિયમ **${calculatedPremium}** છે.`;
+                }
+                return `Our **Gadget & Setup Shield** starts at just $4.99/mo, protecting against drops, liquid spills, and thefts. Your current selected coverage is **${activePlan}** running at **${calculatedPremium}**!`;
+            }
+            if (normalizedQuery.includes('pet') || normalizedQuery.includes('dog') || normalizedQuery.includes('cat') || normalizedQuery.includes('animal') || normalizedQuery.includes('veterinary')) {
+                if (currentLang === 'hi') {
+                    return `**पालतू पशु शील्ड** योजना $9.90/माह से शुरू होती है और पशु चिकित्सालय के 90% खर्चों को कवर करती है।`;
+                } else if (currentLang === 'gu') {
+                    return `**પેટ અને ફર-બેબી શીલ્ડ** યોજના $9.90/મહિને શરૂ થાય છે અને પશુ દવાખાનાના 90% ખર્ચ આવરી લે છે.`;
+                }
+                return `Our **Pet Shield plans** start at $9.90/mo, covering up to 90% of veterinary clinic expenses, surgeries, and online vet advice.`;
+            }
+            if (normalizedQuery.includes('travel') || normalizedQuery.includes('wander') || normalizedQuery.includes('nomad') || normalizedQuery.includes('global')) {
+                if (currentLang === 'hi') {
+                    return `**ग्लोबल वांडर शील्ड** $8.00/माह से शुरू होती है और डिजिटल खानाबदोशों (नोमाड्स) के लिए यात्रा आपात स्थिति, चिकित्सा और सामान के नुकसान को कवर करती है।`;
+                } else if (currentLang === 'gu') {
+                    return `**ગ્લોબલ વાન્ડર શીલ્ડ** $8.00/મહિને શરૂ થાય છે અને ડિજિટલ ભટકતા પ્રોફેશનલ્સ માટે મુસાફરી મેડિકલ અને સામાન નુકસानी કવર કરે છે.`;
+                }
+                return `The **Global Wander Shield** covers digital nomads worldwide, securing emergency medical care, travel baggage damage, and flight delay refunds.`;
+            }
+            if (normalizedQuery.includes('quote') || normalizedQuery.includes('premium') || normalizedQuery.includes('how much') || normalizedQuery.includes('price') || normalizedQuery.includes('cost')) {
+                if (currentLang === 'hi') {
+                    return `आपकी **${activePlan}** योजना के लिए वर्तमान गणना प्रीमियम **${calculatedPremium}** है। आप ऊपर कैलकुलेटर में बदलाव करके इस मूल्य को कम या ज्यादा कर सकते हैं।`;
+                } else if (currentLang === 'gu') {
+                    return `તમારા **${activePlan}** પ્લાન માટે હાલનું પ્રીમિયમ **${calculatedPremium}** છે. ઉપર આપેલા કેલ્ક્યુલેટરમાંથી રકમ બદલી શકો છો.`;
+                }
+                return `Your current customized rate on screen is **${calculatedPremium}** monthly for the **${activePlan}**. You can shift the sliders in our Live Estimator tool to raise or lower this price in real-time.`;
+            }
+            if (currentLang === 'hi') {
+                return `निश्चिंत रहें! InsurePro आपके गैजेट्स, पालतू जानवरों, स्वास्थ्य, और यात्रा को कवर करने में सक्षम है। अभी आपका चयनित कस्टमाइज़्ड प्रीमियम **${calculatedPremium}** है।`;
+            } else if (currentLang === 'gu') {
+                return `ચિંતા કરશો નહીં! InsurePro તમારા ગેજેટ્સ, પાળતુ પ્રાણીઓ, સ્વાસ્થ્ય અને પ્રવાસને કવર કરવા માટે મદદ કરી શકે છે. હમણાં તમારો કસ્ટમાઇઝ પ્રીમિયમ **${calculatedPremium}** છે.`;
+            }
+            return `Got it! InsurePro helps cover Gadgets, Creators, EVs, Nomads, Health, and Pets. Feel free to modify parameters in our interactive slider above to lock in real-time rates instantly. Currently, your calculated rate for **${activePlan}** is **${calculatedPremium}**.`;
+        }
+
+        async function fetchGeminiAIResponse(userMessage) {
+            const activeType = document.getElementById('estimator-type').value;
+            const currentPlanLabel = document.getElementById('summary-type').innerText;
+            const coverageMax = document.getElementById('val-coverage').innerText;
+            const deductibleAmt = document.getElementById('val-deductible').innerText;
+            const calculatedPremium = document.getElementById('estimated-price').innerText;
+            const isZeroDeductible = document.getElementById('chk-zero-deduct').checked;
+            const isCarbonNeutral = document.getElementById('chk-carbon').checked;
+
+            const systemPrompt = `You are InsurePro Copilot, an enthusiastic and helpful insurance assistant designed for next-gen (Gen-Z) tech-savvy users.
+Format your responses using clean Markdown. Make key values, benefits, and metrics bold. Keep answers structured (with bullet points where useful) and under 3 brief paragraphs.
+
+Direct Context of what user is viewing right now:
+- User is browsing in language: ${currentLang}
+- Selected policy type: ${currentPlanLabel} (${activeType})
+- Current Coverage Value setting: ${coverageMax}
+- Selected Co-pay Deductible setting: ${deductibleAmt}
+- Zero Deductible / AI Verification addon: ${isZeroDeductible ? "Enabled (+ $3.00)" : "Disabled"}
+- Reforestation offset addon: ${isCarbonNeutral ? "Enabled (+ $1.50)" : "Disabled"}
+- CALCULATED LIVE PREMIUM on screen: ${calculatedPremium}
+
+We offer 6 key insurances:
+1. Gadget & Setup Shield (iPhone, PC drops, screen cracks, liquid spills, starting $4.99/mo)
+2. Creator & Side-Hustle (professional creator liability, copy strikes, starting $12.50/mo)
+3. EV & Eco-Mobility (covers public battery chargers, degraded cell capacity, starting $19.99/mo)
+4. Global Wander Shield (travel emergency health, electronics coverage, starting $8.00/mo)
+5. Mind & Body Wellness (online mental health consultations, therapy, physical gym rewards, starting $15.00/mo)
+6. Pet & Fur-Baby Shield (veterinary hospital treatments up to 90% reimbursement, starting $9.90/mo)
+
+Strictly answer in the user's active language (${currentLang === 'en' ? 'English' : currentLang === 'hi' ? 'Hindi' : 'Gujarati'}). Reference their current live quote value of ${calculatedPremium} directly when answering cost or policy questions, and suggest they drag sliders to adjust premium in real time.`;
+
+            let retryDelay = 1000;
+            const maxRetries = 3;
+
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    // Empty API key string triggers Canvas to inject key in runtime automatically
+                    const apiKey = ""; 
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                    const payload = {
+                        contents: [{ role: "user", parts: [{ text: userMessage }] }],
+                        systemInstruction: {
+                            parts: [{ text: systemPrompt }]
+                        }
+                    };
+
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429) {
+                            await new Promise(resolve => setTimeout(resolve, retryDelay));
+                            retryDelay *= 2;
+                            continue;
+                        }
+                        throw new Error(`Server returned status ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const textOutput = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (textOutput) {
+                        return textOutput;
+                    } else {
+                        throw new Error("No output returned");
+                    }
+                } catch (error) {
+                    if (attempt === maxRetries - 1) {
+                        console.warn("Gemini connection exceeded limits. Accessing offline AI core.", error);
+                        return generateLocalFallbackResponse(userMessage);
+                    }
+                    await new Promise(resolve => setTimeout(resolve, retryDelay));
+                    retryDelay *= 2;
+                }
+            }
+        }
+
+        async function sendChatMessage() {
+            const chatInputField = document.getElementById('chat-input');
+            const messageVal = chatInputField.value.trim();
+            if (!messageVal) return;
+
+            // Display user message
+            appendChatMsg(messageVal, 'user');
+            chatInputField.value = '';
+
+            // Display loading placeholder
+            const loadingId = appendChatMsg('Thinking... 🤖', 'bot-loading');
+
+            // Fetch live Gemini Response (Always returns successfully via standard API or custom offline core)
+            const aiResponse = await fetchGeminiAIResponse(messageVal);
+            
+            removeLoadingMsg(loadingId);
+            appendChatMsg(aiResponse, 'bot');
+        }
+
+        function appendChatMsg(text, userType) {
+            const msgStream = document.getElementById('chat-messages');
+            const msgWrapper = document.createElement('div');
+            const uniqueId = "msg-" + Date.now() + Math.random().toString(36).substr(2, 4);
+            msgWrapper.id = uniqueId;
+            msgWrapper.className = "flex gap-2 items-start " + (userType === 'user' ? 'justify-end' : '');
+
+            const avatarHtml = userType === 'user' 
+                ? `<div class="w-6 h-6 rounded-full bg-slate-200 dark:bg-indigo-950 flex items-center justify-center text-[10px] order-2 text-slate-800 dark:text-white"><i class="fa-solid fa-user"></i></div>` 
+                : `<div class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-900 flex items-center justify-center text-[10px]"><i class="fa-solid fa-robot text-brand-accent"></i></div>`;
+
+            const isBotLoading = userType === 'bot-loading';
+            const bubbleClasses = userType === 'user'
+                ? 'bg-gradient-to-tr from-brand-accent to-brand-primary text-white rounded-tr-none shadow-md'
+                : isBotLoading 
+                  ? 'bg-slate-100 dark:bg-slate-900 border border-brand-borderDark text-slate-400 italic animate-pulse rounded-tl-none'
+                  : 'bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-brand-borderDark text-slate-700 dark:text-slate-300 rounded-tl-none shadow-sm';
+
+            const parsedText = (userType === 'bot') ? renderMarkdownToHtml(text) : text;
+
+            const messageHtml = `
+                <div class="p-2.5 rounded-xl ${bubbleClasses} max-w-[80%] leading-relaxed break-words text-[11px]">
+                    ${parsedText}
+                </div>
+            `;
+
+            msgWrapper.innerHTML = userType === 'user' ? (messageHtml + avatarHtml) : (avatarHtml + messageHtml);
+            msgStream.appendChild(msgWrapper);
+            
+            msgStream.scrollTo({
+                top: msgStream.scrollHeight,
+                behavior: 'smooth'
+            });
+            return uniqueId;
+        }
+
+        function removeLoadingMsg(elementId) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.remove();
+            }
+        }
+
+        window.onload = function() {
+            calculateLiveQuote();
+        }
+    </script>
+</body>
+</html>
